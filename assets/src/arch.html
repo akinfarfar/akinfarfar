@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8" />
+<link rel="stylesheet" href="../themes/slate.css" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--ground:#0d1117;--surface:#161b22;--line:#30363d;--ink:#e6edf3;--ink-dim:#9da7b3;--ink-faint:#7d8590;
+--a1:#d29922;--a2:#d29922;--a3:#f85149;--a4:#3fb950;--font-display:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--glow-opacity:0}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1360px;height:600px;overflow:hidden;background:var(--ground);border:1px solid var(--line);border-radius:12px;font-family:var(--font-display)}
+svg{position:absolute;inset:0}
+.node{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.title{fill:var(--ink);font-family:var(--font-display);font-size:18px;font-weight:600}
+.sub{fill:var(--ink-faint);font-family:var(--font-mono);font-size:12.5px}
+.zone{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}
+.zl{fill:var(--ink-faint);font-family:var(--font-display);font-size:13px}
+.e{fill:none;stroke-width:1.8}
+.n{stroke:var(--ink-dim)} .nf{fill:var(--ink-dim)}
+.l{stroke:var(--a1)} .lf{fill:var(--a1)}
+.x{stroke:var(--a3)} .xf{fill:var(--a3)}
+.d{stroke:var(--a4)} .df{fill:var(--a4)}
+.dash{stroke-dasharray:5 5}
+.lab{font-family:var(--font-mono);font-size:12.5px}
+.kick{fill:var(--ink-faint);font-family:var(--font-mono);font-size:13px;letter-spacing:.16em}
+.h{fill:var(--ink);font-family:var(--font-display);font-size:24px;font-weight:600}
+.foot{fill:var(--ink-faint);font-family:var(--font-mono);font-size:12.5px}
+.acc{fill:var(--a4)}
+</style></head><body>
+<svg viewBox="0 0 1360 600">
+<defs>
+<marker id="mn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="nf"/></marker>
+<marker id="ml" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="lf"/></marker>
+<marker id="mx" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="xf"/></marker>
+<marker id="md" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="df"/></marker>
+</defs>
+
+<text class="h" x="60" y="70">Sentinel Forge architecture</text>
+
+<!-- zones -->
+<rect class="zone" x="40" y="240" width="260" height="130" rx="12"/><text class="zl" x="56" y="258">Attack segment</text>
+<rect class="zone" x="700" y="140" width="280" height="130" rx="12"/><text class="zl" x="716" y="158">DMZ segment</text>
+<rect class="zone" x="700" y="410" width="280" height="130" rx="12"/><text class="zl" x="716" y="428">Server segment</text>
+
+<!-- edges -->
+<path class="e x" d="M280,310 H374" marker-end="url(#mx)"/><text class="lab xf" x="330" y="300" text-anchor="middle">attack</text>
+<path class="e n" d="M490,270 V176" marker-end="url(#mn)"/><text class="lab nf" x="502" y="226">DNS over TLS</text>
+<path class="e n" d="M600,300 H650 V210 H714" marker-end="url(#mn)"/><text class="lab nf" x="660" y="200" text-anchor="end">policy-filtered</text>
+<path class="e l" d="M490,350 V480 H714" marker-end="url(#ml)"/><text class="lab lf" x="600" y="470" text-anchor="middle">syslog · TLS 6514</text>
+<path class="e l" d="M840,250 V434" marker-end="url(#ml)"/><text class="lab lf" x="828" y="346" text-anchor="end">forwarder · mTLS 9997</text>
+<path class="e d" d="M960,480 H1054" marker-end="url(#md)"/>
+<path class="e n dash" d="M1180,250 V385 H920 V434" marker-end="url(#mn)"/><text class="lab nf" x="1050" y="376" text-anchor="middle">certificates</text>
+
+<!-- nodes -->
+<rect class="node" x="60" y="270" width="220" height="80" rx="12"/><text class="title" x="80" y="304">KALI01</text><text class="sub" x="80" y="328">adversary simulation</text>
+<rect class="node" x="380" y="100" width="220" height="70" rx="35"/><text class="title" x="490" y="132" text-anchor="middle">Internet</text><text class="sub" x="490" y="153" text-anchor="middle">Quad9 resolvers</text>
+<rect class="node" x="380" y="270" width="220" height="80" rx="12"/><text class="title" x="400" y="304">GW01</text><text class="sub" x="400" y="328">OPNsense gateway</text>
+<rect class="node" x="720" y="170" width="240" height="80" rx="12"/><text class="title" x="740" y="204">WEB01</text><text class="sub" x="740" y="228">web apps behind WAF</text>
+<rect class="node" x="720" y="440" width="240" height="80" rx="12"/><text class="title" x="740" y="474">SIEM01</text><text class="sub" x="740" y="498">Splunk Enterprise</text>
+<rect class="node" x="1060" y="170" width="240" height="80" rx="12"/><text class="title" x="1080" y="204">Lab PKI</text><text class="sub" x="1080" y="228">CA keys kept offline</text>
+<rect class="node" x="1060" y="440" width="240" height="80" rx="12"/><rect class="acc" x="1060" y="452" width="3" height="56"/><text class="title" x="1080" y="474">Detections</text><text class="sub" x="1080" y="498">SF-WEB-001/002 · SF-NET-001</text>
+
+<text class="foot" x="60" y="578">Segmented VMware lab. Every log path is mutually authenticated; every change has an ADR, a runbook and evidence.</text>
+</svg></body></html>
