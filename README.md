@@ -10,7 +10,7 @@ I build segmented SOC labs, attack them, and write the Splunk detections that ca
 
 <table>
 <tr>
-<td width="50%"><img src="assets/card-sentinel.png" alt="Sentinel Forge: segmented SOC lab, attack, log over mTLS, detect in Splunk"></td>
+<td width="50%"><a href="https://github.com/akinfarfar/sentinel-forge-lab"><img src="assets/card-sentinel.png" alt="Sentinel Forge: segmented SOC lab, attack, log over mTLS, detect in Splunk"></a></td>
 <td width="50%"><a href="https://github.com/akinfarfar/soc-homelab"><img src="assets/card-homelab.png" alt="soc-homelab: zero-cost SOC on Oracle Cloud"></a></td>
 </tr>
 <tr>
