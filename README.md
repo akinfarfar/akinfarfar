@@ -2,7 +2,7 @@
 
 I build segmented SOC labs, attack them, write the Splunk detections that catch it, and write up the investigation afterwards. Every change is backed by a decision record and dated evidence.
 
-<img src="assets/stats.png" alt="Sentinel Forge current state: 9 detections each fired in a live test, 2 investigation reports, 4 log pipelines on mutual TLS, 4 Wazuh agents, 15 architecture decision records, 207 dated evidence entries" width="100%">
+<img src="assets/stats.png" alt="Sentinel Forge current state: 10 detections each fired in a live test, 2 investigation reports, 4 log pipelines on mutual TLS, 4 Wazuh agents, 15 architecture decision records, 213 dated evidence entries" width="100%">
 
 <img src="assets/sentinel-forge-architecture.png" alt="Sentinel Forge lab architecture" width="100%">
 
@@ -19,6 +19,6 @@ I build segmented SOC labs, attack them, write the Splunk detections that catch 
 </tr>
 </table>
 
-**Next:** alerting on blocked DMZ egress · Active Directory (DC01) telemetry in Splunk
+**Next:** Active Directory (DC01) telemetry in Splunk · notification actions for every alert
 
 [LinkedIn](https://www.linkedin.com/in/akinfarfar) · [Medium](https://medium.com/@akinfarfar)
