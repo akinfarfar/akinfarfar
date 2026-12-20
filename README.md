@@ -1,8 +1,8 @@
 <img src="assets/banner.png" alt="Akın Farfar · Security Operations · Detection Engineering · SIEM" width="100%">
 
-I build segmented SOC labs, attack them, and write the Splunk detections that catch it. Every change is backed by a decision record and command-output evidence.
+I build segmented SOC labs, attack them, write the Splunk detections that catch it, and write up the investigation afterwards. Every change is backed by a decision record and dated evidence.
 
-<img src="assets/stats.png" alt="Sentinel Forge current state: 5 isolated network segments, 2 log pipelines on mutual TLS, 3 detections tested against live attacks, 11 architecture decision records, 52 evidence entries" width="100%">
+<img src="assets/stats.png" alt="Sentinel Forge current state: 9 detections each fired in a live test, 2 investigation reports, 4 log pipelines on mutual TLS, 4 Wazuh agents, 15 architecture decision records, 207 dated evidence entries" width="100%">
 
 <img src="assets/sentinel-forge-architecture.png" alt="Sentinel Forge lab architecture" width="100%">
 
@@ -19,6 +19,6 @@ I build segmented SOC labs, attack them, and write the Splunk detections that ca
 </tr>
 </table>
 
-**Next:** Active Directory telemetry in Splunk · Microsoft Sentinel (KQL)
+**Next:** alerting on blocked DMZ egress · Active Directory (DC01) telemetry in Splunk
 
 [LinkedIn](https://www.linkedin.com/in/akinfarfar) · [Medium](https://medium.com/@akinfarfar)
